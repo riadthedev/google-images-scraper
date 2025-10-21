@@ -1,0 +1,262 @@
+/* Image Selection Overlay Styles */
+.image-scraper-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 8px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 10000;
+}
+
+.image-scraper-overlay.visible {
+    opacity: 1;
+}
+
+.image-scraper-checkbox {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 2px solid #4285f4;
+    border-radius: 4px;
+    cursor: pointer;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.image-scraper-checkbox:hover {
+    background: #f0f8ff;
+    transform: scale(1.1);
+}
+
+.image-scraper-checkbox.checked {
+    background: #4285f4;
+    border-color: #4285f4;
+}
+
+.image-scraper-checkbox.checked::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.image-scraper-container {
+    position: relative;
+}
+
+.image-scraper-container:hover .image-scraper-overlay {
+    opacity: 1;
+}
+
+.image-scraper-container.selected {
+    outline: 3px solid #4285f4;
+    outline-offset: 2px;
+}
+
+/* Control Panel Styles */
+.image-scraper-control-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    z-index: 20000;
+    font-family: Arial, sans-serif;
+    min-width: 300px;
+    max-width: 400px;
+}
+
+.image-scraper-control-panel h3 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.image-scraper-stats {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #666;
+}
+
+.image-scraper-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.image-scraper-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.2s ease;
+}
+
+.image-scraper-btn-primary {
+    background: #4285f4;
+    color: white;
+}
+
+.image-scraper-btn-primary:hover {
+    background: #3367d6;
+}
+
+.image-scraper-btn-secondary {
+    background: #f8f9fa;
+    color: #666;
+    border: 1px solid #ddd;
+}
+
+.image-scraper-btn-secondary:hover {
+    background: #e8f0fe;
+}
+
+.image-scraper-btn-success {
+    background: #34a853;
+    color: white;
+}
+
+.image-scraper-btn-success:hover {
+    background: #2d8f47;
+}
+
+.image-scraper-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.image-scraper-download-section {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.image-scraper-filename-input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.image-scraper-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #999;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.image-scraper-close:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+/* Selected Images Preview */
+.image-scraper-preview {
+    margin-top: 15px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.image-scraper-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    gap: 8px;
+}
+
+.image-scraper-preview-item {
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 2px solid #4285f4;
+}
+
+.image-scraper-preview-img {
+    width: 100%;
+    height: 60px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-scraper-preview-remove {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: none;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+/* Progress Bar */
+.image-scraper-progress {
+    margin-top: 15px;
+}
+
+.image-scraper-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #f0f0f0;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.image-scraper-progress-fill {
+    height: 100%;
+    background: #4285f4;
+    transition: width 0.3s ease;
+}
+
+.image-scraper-progress-text {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.image-scraper-container.selecting {
+    animation: pulse 0.5s ease-in-out;
+}
